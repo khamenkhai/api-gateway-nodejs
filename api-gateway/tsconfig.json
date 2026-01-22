@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    /* 1. Module & Environment Settings */
+    "target": "ESNext",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ESNext"],
+    "skipLibCheck": true,
+
+    /* 2. Path Mapping (Fixes the "src/..." errors) */
+    "baseUrl": ".",
+    "paths": {
+      "src/*": ["src/*"]
+    },
+
+    /* 3. Disable Strict Syntax Requirements */
+    "verbatimModuleSyntax": false, // This removes the requirement for 'import type'
+    "isolatedModules": true,
+    "esModuleInterop": true, // Essential for importing CommonJS like Express
+    "forceConsistentCasingInFileNames": true,
+
+    /* 4. Strictness & Output */
+    "strict": true,
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+
+    /* 5. Suppress specific JS/JSX errors if not needed */
+    "jsx": "react-jsx",
+    "noUncheckedIndexedAccess": true
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules"]
+}
