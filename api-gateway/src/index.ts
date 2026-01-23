@@ -18,16 +18,18 @@ app.use(cors(config.cors));
 app.use(compression());
 app.use(morgan('combined', { stream: { write: message => logger.info(message.trim()) } }));
 
-// Body parsing
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
 
-// Rate limiting
-// const limiter = rateLimit({
-//   windowMs: 15 * 60 * 1000, // 15 minutes
-//   max: 100
-// });
-// app.use('/api/', limiter);
+const limiter = rateLimit({
+  windowMs: 1 * 60 * 1000,
+  limit: 60,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: {
+    error: 'Too many requests',
+    message: 'You have exceeded the 50 requests per minute limit.'
+  }
+});
+app.use('/api/', limiter);
 
 // Health check
 app.get('/health', (req, res) => {
@@ -36,6 +38,9 @@ app.get('/health', (req, res) => {
 
 
 app.use('/api', gatewayRoutes);
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 // Error handling
 app.use(errorHandler);
