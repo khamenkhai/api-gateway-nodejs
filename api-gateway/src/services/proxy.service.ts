@@ -4,6 +4,20 @@ import { logger } from '../utils/logger';
 
 export class ProxyService {
 
+  /**
+   * Creates a proxy middleware with path rewriting and user header forwarding.
+   *
+   * Example:
+   *  Service URL: http://auth-service:3003
+   *  Path Rewrite: { '^/api/auth': '' }
+   *
+   *  IN:  GET /api/auth/login
+   *  OUT: GET http://auth-service:3003/login
+   *
+   * If `req.user` exists, the gateway forwards:
+   *  - X-User-Id
+   *  - X-User-Role
+   */
   static createProxy(serviceUrl: string, pathRewrite: Record<string, string> = {}) {
     const config: Options<Request, Response> = {
       target: serviceUrl,
@@ -51,6 +65,17 @@ export class ProxyService {
     return createProxyMiddleware(config);
   }
 
+  /**
+   * Returns a proxy for a specific service using prefix stripping.
+   *
+   * Pattern:
+   *  /api/{service}/**  →  /**
+   *
+   * Examples:
+   *  /api/users/profile/1   →  /profile/1
+   *  /api/products/list    →  /list
+   *  /api/auth/verify      →  /verify
+   */
   static getServiceProxy(serviceName: string) {
     const services: Record<string, string> = {
       'users': process.env.USER_SERVICE_URL || 'http://localhost:3001',
